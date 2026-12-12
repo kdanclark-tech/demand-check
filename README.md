@@ -53,11 +53,26 @@ Then open http://localhost:4321 and paste your key.
 
 Scores are judgment calls, not measurements. Check the sources before you act on them.
 
-## Your data stays on your computer
+## Is it safe?
 
-- Your API key is saved in a `.env` file inside the folder. It's only ever sent to Anthropic.
-- Your projects are saved in `projects.json` inside the folder.
-- Nothing is sent anywhere else, and neither file is ever uploaded to GitHub.
+You shouldn't have to take anyone's word for it, so here's exactly what Demand Check does, and how to check it yourself.
+
+**What it does**
+
+- **Runs only on your computer.** It opens a page at `localhost`, which only your own computer can reach. Nobody else on your network or the internet can open it.
+- **Connects to only two services:** Anthropic (to run the research with Claude) and Apple's public App Store search (to find competing apps). The page also loads its font from Google Fonts. Links such as Google Trends open only when you click them.
+- **Only touches its own folder.** It saves three files inside the Demand Check folder: `.env` (your API key), `projects.json` (your research) and `last-bad-answer.txt` (error details). It never reads or changes anything else on your computer. Documents you upload are read only when you pick them, and only the product facts taken from them are saved.
+- **Installs nothing.** There are no add-on packages, no installer and nothing left running in the background. Close the black window and it's fully stopped. Delete the folder and it's gone.
+
+**Your key and your research stay with you**
+
+Your API key is only ever sent to Anthropic. Your projects never leave your computer except as research questions sent to Claude. Neither file is uploaded to GitHub.
+
+**Check it yourself**
+
+All of the code is in two files: [`server.js`](server.js) and [`public/index.html`](public/index.html). You can read them here, or paste them into Claude or another AI and ask: *"Does this code do anything harmful, or send my data anywhere other than Anthropic and Apple?"*
+
+Found a problem? Please [open an issue](https://github.com/kdanclark-tech/demand-check/issues).
 
 ## Help
 

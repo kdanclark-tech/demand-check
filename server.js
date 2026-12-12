@@ -122,6 +122,14 @@ async function getJSON(url) {
   } finally { clearTimeout(t); }
 }
 
+async function appStore(q) {
+  const j = await getJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software&country=us&limit=8`);
+  return (j?.results || []).map(a => ({
+    q, name: a.trackName, maker: a.sellerName, rating: a.averageUserRating ? +a.averageUserRating.toFixed(1) : null,
+    reviews: a.userRatingCount || 0, price: a.formattedPrice || "", url: a.trackViewUrl,
+  }));
+}
+
 // Reddit: Reddit no longer lets personal tools in directly, so Claude searches the web limited to reddit.com.
 async function redditViaSearch(phrases) {
   const r = await claude({
