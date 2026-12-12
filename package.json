@@ -1,0 +1,15 @@
+{
+  "name": "demand-check",
+  "version": "1.0.0",
+  "description": "Find out if people want a product before you build it. Live market and demand research with Claude, run on your own computer.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "K. Daniel Clark (https://www.linkedin.com/in/kdanclark)",
+  "license": "MIT",
+  "private": true
+}

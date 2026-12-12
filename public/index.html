@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c1512);--card:light-dark(#fafafa,#271e1a);--ink:light-dark(#1a1817,#f3e9e4);
+--mute:light-dark(#5e534e,#b9aba4);--line:light-dark(#e4e2e0,#3d302a);--teal:light-dark(#0d7680,#4fb7bf);
+--claret:light-dark(#990f3d,#ff6f94);--side:light-dark(#f5f5f4,#16100e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:17px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);padding:20px 16px;border-right:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;margin-bottom:18px}
+.brand span{color:var(--teal)}
+main{padding:clamp(20px,4vw,48px) max(4vw,16px);max-width:1240px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+textarea,input{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.plist{display:grid;gap:6px;margin-top:12px}
+.plist button{text-align:left;font-weight:500;background:transparent;border-color:transparent;padding:8px 10px;height:auto}
+.plist button.on{background:var(--card);border-color:var(--line);font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+.hero{display:grid;gap:18px;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:500;font-size:15px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0}
+.ph{text-align:left;height:auto;padding:12px;display:grid;gap:2px}
+.ph b{font-size:13px;color:var(--mute);font-weight:600}
+.ph.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.ph.done b{color:var(--teal)}
+.memo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);display:grid;gap:20px}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.score{font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sec{border-top:2px solid var(--ink);padding-top:10px}
+.sec ul{margin:8px 0 0;padding-left:18px}.sec li{margin:4px 0}
+.push{border:2px solid var(--claret);border-radius:12px;padding:14px 18px}
+.push h3{color:var(--claret)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{color:var(--teal);font-weight:600;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chat{margin-top:28px;display:grid;gap:12px}
+.msg{padding:12px 16px;border-radius:12px;max-width:760px;white-space:pre-wrap}
+.msg.u{background:var(--ink);color:var(--bg);justify-self:end}
+.msg.a{background:var(--card);border:1px solid var(--line)}
+.err{color:var(--claret);font-weight:600}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
+.docs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:16px;display:grid;gap:10px}
+.docs summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.docs details{border-top:1px solid var(--line);padding-top:8px}
+.docs textarea{font-size:15px}
+.upl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.upl:focus-within{outline:3px solid var(--claret);outline-offset:2px}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+@keyframes pulse{50%{opacity:.4}}.busy{animation:pulse 1.2s infinite}
+@media(prefers-reduced-motion:reduce){.busy{animation:none}}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.verdict{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">Demand<span>Check</span></div>
+    <button id="newBtn" class="go" style="width:100%">+ New idea</button>
+    <div class="plist" id="plist"></div>
+    <p class="small" id="saveNote">Loading…</p>
+    <p class="small" style="margin-top:24px">Made by <a href="https://www.linkedin.com/in/kdanclark" target="_blank" rel="noopener" style="color:inherit">K. Daniel Clark</a> · <a href="https://github.com/kdanclark-tech/demand-check" target="_blank" rel="noopener" style="color:inherit">GitHub</a></p>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+{
+const PHASES=[
+ {k:"market",t:"Understand the market",d:"Who buys this, what they use now, who you're up against."},
+ {k:"demand",t:"Validate demand",d:"Are people already looking for this? Where, and how loudly?"},
+ {k:"product",t:"Pick the first product",d:"The smallest version people would pay for, and at what price."},
+ {k:"test",t:"Run a smoke test",d:"A one-page test and ads to prove people will sign up or pay."}
+];
+const QUICK=[
+ ["Dog walking for small towns","Book vetted dog walkers in small towns where the big dog-walking apps don't operate."],
+ ["Kids' Spanish tutor","Live one-on-one Spanish lessons over video for kids ages 6 to 10, taught by native speakers."],
+ ["Freelancer bookkeeping","Monthly bookkeeping and tax-ready reports for freelance designers, for a flat $49 a month."],
+ ["Houseplant reminders","An app that tells you when to water each houseplant, based on the plant and your local weather."]
+];
+const SEARCH=[
+ ["Google Trends",q=>"https://trends.google.com/trends/explore?geo=US&q="+encodeURIComponent(q)],
+ ["Reddit",q=>"https://www.reddit.com/search/?q="+encodeURIComponent(q)],
+ ["Google",q=>"https://www.google.com/search?q="+encodeURIComponent(q)],
+ ["Kickstarter",q=>"https://www.kickstarter.com/discover/advanced?term="+encodeURIComponent(q)]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let projects=[],cur=null,busy=false;
+let saveTimer=null,saving=false,again=false;
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(flush,400)}
+async function flush(){
+  if(saving){again=true;return}
+  saving=true;
+  try{await api("/api/projects",{list:projects,at:Date.now()});$("#saveNote").textContent="Saved on this computer."}
+  catch(e){$("#saveNote").textContent="Couldn't save: "+e.message}
+  saving=false;if(again){again=false;flush()}
+}
+const cp=()=>projects.find(p=>p.id===cur);
+
+function renderList(){
+  $("#plist").innerHTML=projects.length?projects.map(p=>`<button data-id="${p.id}" class="${p.id===cur?"on":""}">${esc(p.name)}</button>`).join(""):`<p class="small">No projects yet.</p>`;
+}
+function render(){renderList();const p=cp();p?renderProject(p):renderHome()}
+
+function renderHome(){
+  $("#main").innerHTML=`<div class="hero">
+    <h1>Find out if people want it before you build it.</h1>
+    <p>Describe a product. A research team works through four steps — market, demand, first product, smoke test — and tells you plainly when an idea looks weak.</p>
+    <input id="nm" placeholder="Product name" aria-label="Product name">
+    <textarea id="idea" rows="4" placeholder="What is it, who is it for, and what problem does it solve?" aria-label="Describe the idea"></textarea>
+    <div class="row"><button class="go" id="start">Start research</button><span class="small">Or try an example:</span></div>
+    <div class="chips">${QUICK.map((q,i)=>`<button data-q="${i}">${esc(q[0])}</button>`).join("")}</div>
+    <p class="small">Each step searches the web live, and the market and demand steps also pull real Reddit posts and App Store competitors.</p>
+  </div>`;
+}
+
+function renderKey(msg){
+  $("#main").innerHTML=`<div class="hero">
+    <h1>One-time setup</h1>
+    <p>Paste your Claude API key. It's saved in a file inside the Demand Check folder on this computer and is only ever sent to Anthropic.</p>
+    <p class="small" style="margin:0">No key yet? Follow the <a href="https://github.com/kdanclark-tech/demand-check/blob/main/GETTING-STARTED.md#2-get-your-own-claude-api-key" target="_blank" rel="noopener" style="color:var(--teal)">step-by-step guide</a>. It takes about 5 minutes. You pay Anthropic directly for what you use, a few cents per research step.</p>
+    <input id="key" type="password" placeholder="sk-ant-…" aria-label="Claude API key" autocomplete="off">
+    <div class="row"><button class="go" id="saveKey">Save key</button></div>
+    <div>${msg?`<p class="err">${esc(msg)}</p>`:""}</div>
+  </div>`;
+}
+
+function newProject(name,idea){
+  const p={id:"p"+Date.now(),name:name||"Untitled idea",idea,phase:"market",results:{},chat:[]};
+  projects.unshift(p);cur=p.id;save();render();runPhase("market");
+}
+
+function lastNews(p){return Math.max(p.ideaAt||0,p.docsAt||0,...p.chat.filter(m=>m.role==="user").map(m=>m.at||0))}
+function stale(p,k){const r=p.results[k];return !!r&&lastNews(p)>Date.parse(r.at||0)}
+let editing=false,progress="",docStatus="";
+const docList=p=>(p.docs||[]).map(d=>({name:d.name,facts:d.facts}));
+function docsHTML(p){
+  const ds=p.docs||[];
+  return `<section class="docs" aria-label="Your documents">
+    <div class="row" style="justify-content:space-between"><h3>Your documents${ds.length?" ("+ds.length+")":""}</h3>
+      <label class="upl">Upload documents<input type="file" id="docIn" multiple accept=".pdf,.docx,.txt,.md,.markdown,.html,.htm,.csv"></label></div>
+    <p class="small" style="margin:0">PDF, Word (.docx) or text. Claude keeps only the facts about your product. Your own market opinions and competitor lists are left out so the research stays independent. Check what was kept and fix anything that's wrong.</p>
+    ${docStatus?`<p class="busy" style="margin:0">${esc(docStatus)}</p>`:""}
+    <div id="derr"></div>
+    ${ds.map(d=>{const n=(d.facts.match(/^\s*-/gm)||[]).length;return `<details><summary>${esc(d.name)} <span class="small">${n} facts kept · ${d.ignored.length} things left out</span></summary>
+      <div style="display:grid;gap:8px;margin-top:8px">
+        <label class="small" for="f-${d.id}">Facts the research will use (edit if anything's wrong)</label>
+        <textarea id="f-${d.id}" rows="${Math.min(14,Math.max(4,n+1))}">${esc(d.facts)}</textarea>
+        ${d.ignored.length?`<div class="small"><b>Left out:</b> ${d.ignored.map(esc).join(" · ")}</div>`:""}
+        <div class="row"><button data-dsave="${d.id}">Save changes</button><button data-ddel="${d.id}">Remove</button></div>
+      </div></details>`}).join("")}
+  </section>`;
+}
+const toB64=f=>new Promise((ok,bad)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>bad(new Error("Couldn't read "+f.name));r.readAsDataURL(f)});
+async function uploadDocs(files){
+  const p=cp();if(!p||docStatus)return;
+  const errs=[];
+  for(const f of files){
+    docStatus=`Reading ${f.name}… (takes about 30 seconds)`;render();
+    try{
+      if(f.size>30e6)throw new Error("over 30 MB");
+      const r=await api("/api/doc",{name:f.name,type:f.type,data:await toB64(f)});
+      (p.docs=p.docs||[]).push({id:"d"+Date.now(),name:f.name,facts:r.facts,ignored:r.ignored,at:Date.now()});
+      p.docsAt=Date.now();save();
+    }catch(e){errs.push(f.name+": "+e.message)}
+  }
+  docStatus="";render();
+  if(errs.length)$("#derr").innerHTML=errs.map(x=>`<p class="err" style="margin:0">${esc(x)}</p>`).join("");
+}
+
+function renderProject(p){
+  const ph=PHASES.find(x=>x.k===p.phase),r=p.results[p.phase],done=PHASES.filter(x=>p.results[x.k]);
+  const anyStale=done.some(x=>stale(p,x.k));
+  $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(p.name)}</h2>${done.length?`<div class="row"><button id="expPdf">Save report as PDF</button><button id="expHtml">Download report file</button></div>`:""}</div>
+  ${editing?`<div style="display:grid;gap:8px;max-width:760px;margin-top:10px"><textarea id="ideaEdit" rows="5" aria-label="Product description">${esc(p.idea)}</textarea>
+    <div class="row"><button class="go" id="saveIdea">Save description</button><button id="cancelIdea">Cancel</button></div></div>`
+  :`<p class="small" style="max-width:70ch">${esc(p.idea)} <button id="editIdea" style="min-height:32px;padding:0 10px;font-size:13px">Edit</button></p>`}
+  ${docsHTML(p)}
+  <div class="phases">${PHASES.map((x,i)=>{const st=stale(p,x.k);return `<button class="ph ${x.k===p.phase?"on":""} ${p.results[x.k]&&!st?"done":""}" data-ph="${x.k}"><b${st?' style="color:var(--claret)"':""}>${st?"Needs update":p.results[x.k]?"Done":"Step "+(i+1)}</b>${esc(x.t)}</button>`}).join("")}</div>
+  ${anyStale&&!busy?`<div class="push row" style="justify-content:space-between;margin-bottom:16px"><span>You've added details or documents since ${done.length>1?"these steps":"this step"} ran.</span><button class="go" id="runAll">Update ${done.length>1?"all "+done.length+" steps":"the step"}</button></div>`:""}
+  <div class="memo" id="memo">${r?memo(r,ph):`<div><h3>${esc(ph.t)}</h3><p>${esc(ph.d)}</p></div>`}
+    <div class="row" id="acts">${busy?`<span class="busy">${esc(progress||"The research team is working on this…")}</span>`:
+      `<button class="${r&&!stale(p,p.phase)?"":"go"}" id="run">${r?"Redo this step":"Run research"}</button>${r&&nextPh(p)?`<button class="go" id="next">Continue to ${esc(nextPh(p).t)}</button>`:""}`}</div>
+    <div id="perr"></div>
+  </div>
+  <div class="chat"><h3>Ask your cofounder</h3>
+    <p class="small" style="margin:0">Tell it what's different about your product, correct its mistakes, or test a new angle. When you rerun a step, it uses everything you say here.</p>
+    ${p.chat.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join("")}
+    <div class="msg a" id="live" hidden></div>
+    <textarea id="ask" rows="2" placeholder="Push back, ask a question, or test a new angle…" aria-label="Message"></textarea>
+    <div class="row"><button id="send" class="go">Send</button>${done.length&&!busy?`<button id="runAll2">Update ${done.length>1?"all steps":"the step"} with this chat</button>`:""}<button id="del">Delete project</button></div>
+  </div>`;
+}
+const nextPh=p=>PHASES[PHASES.findIndex(x=>x.k===p.phase)+1];
+
+
+function reportHTML(p){
+  const steps=PHASES.filter(x=>p.results[x.k]);
+  const date=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  const link=(u,t)=>`<a href="${esc(u)}">${esc(t)}</a>`;
+  const step=x=>{const r=p.results[x.k],s=Math.max(0,Math.min(10,Number(r.score)||0)),col=s>=7?"#0d7680":s>=4?"#1a1817":"#990f3d",ev=r.evidence||{};
+    return `<section class="step"><div class="head"><div class="score" style="color:${col}">${s}<small>/10</small></div><div><h2>${esc(x.t)}</h2><p class="verdict">${esc(r.verdict)}</p></div></div>
+    <p>${esc(r.summary)}</p>
+    ${r.pushback?.length?`<div class="push"><h3>Where this could go wrong</h3><ul>${li(r.pushback)}</ul></div>`:""}
+    ${(r.sections||[]).map(sec=>`<h3>${esc(sec.title)}</h3><ul>${li(sec.items)}</ul>`).join("")}
+    ${ev.reddit?.length?`<h3>Reddit posts found</h3><ul>${ev.reddit.map(q=>`<li>${link(q.url,q.title)}${q.sub?` <span class="m">${esc(q.sub)}${q.date?" · "+esc(q.date):""}</span>`:""}</li>`).join("")}</ul>`:""}
+    ${ev.apps?.length?`<h3>Competing apps</h3><table><tr><th>App</th><th>Rating</th><th>Ratings</th><th>Price</th></tr>${ev.apps.map(a=>`<tr><td>${link(a.url,a.name)}</td><td>${a.rating??"none"}</td><td>${Number(a.reviews).toLocaleString()}</td><td>${esc(a.price)}</td></tr>`).join("")}</table>`:""}
+    ${r.searches?.length?`<h3>Search phrases buyers would use</h3><p>${r.searches.map(esc).join(" · ")}</p>`:""}
+    ${r.sources?.length?`<h3>Sources</h3><ol class="src">${r.sources.map(q=>`<li>${link(q.url,q.title)}</li>`).join("")}</ol>`:""}
+    ${r.at?`<p class="m">Researched ${esc(new Date(r.at).toLocaleString())}</p>`:""}</section>`};
+  const avg=steps.length?(steps.reduce((a,x)=>a+(Number(p.results[x.k].score)||0),0)/steps.length).toFixed(1):"";
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.name)} — demand research</title>
+<style>
+body{margin:0;background:#fff;color:#1a1817;font:15px/1.55 "Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:48px 28px}
+h1{font-size:40px;line-height:1.05;margin:0 0 6px}h2{font-size:24px;margin:0}h3{font-size:15px;margin:20px 0 4px}
+.m{color:#5e534e;font-size:13px}.lead{font-size:17px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0}
+.summary div{border-top:3px solid #1a1817;padding-top:6px}.summary b{display:block;font-size:26px}
+.step{border-top:2px solid #1a1817;margin-top:40px;padding-top:18px;break-inside:auto}
+.head{display:flex;gap:18px;align-items:center}.score{font-size:52px;font-weight:800;line-height:1}.score small{font-size:18px}
+.verdict{margin:2px 0 0;font-weight:600}
+.push{border:2px solid #990f3d;border-radius:10px;padding:4px 16px 8px;margin:14px 0;break-inside:avoid}.push h3{color:#990f3d}
+ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}a{color:#0d7680}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid #e4e2e0}td+td,th+th{text-align:right;white-space:nowrap}
+.facts{background:#f7f6f5;border-radius:10px;padding:10px 18px;white-space:pre-wrap}
+.src{font-size:13px}
+@media print{main{padding:0}body{font-size:12pt}a{color:#0d7680;text-decoration:none}.step{break-before:page;border-top:0;margin-top:0}h1{font-size:30pt}}
+</style></head><body><main>
+<p class="m">Demand research · ${esc(date)}</p>
+<h1>${esc(p.name)}</h1>
+<p class="lead">${esc(p.idea)}</p>
+<div class="summary">${steps.map(x=>`<div><span class="m">${esc(x.t)}</span><b>${esc(p.results[x.k].score)}/10</b>${esc(p.results[x.k].verdict)}</div>`).join("")}${steps.length>1?`<div><span class="m">Average</span><b>${avg}/10</b>across ${steps.length} steps</div>`:""}</div>
+${(p.docs||[]).length?`<h3>Product facts from the founder's documents</h3><div class="facts">${p.docs.map(d=>esc(d.facts)).join("\n")}</div>`:""}
+${steps.map(step).join("")}
+<p class="m" style="margin-top:40px">Research by Claude with live web search. Scores are judgment calls, not measurements; check the sources before acting on them.</p>
+</main></body></html>`;
+}
+function fileName(p){return (p.name||"report").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+"-demand-research"}
+function downloadReport(p){
+  const url=URL.createObjectURL(new Blob([reportHTML(p)],{type:"text/html"}));
+  const a=document.createElement("a");a.href=url;a.download=fileName(p)+".html";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function printReport(p){
+  const f=document.createElement("iframe");f.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";
+  document.body.appendChild(f);
+  const d=f.contentDocument;d.open();d.write(reportHTML(p).replace("<title>",`<title>`));d.close();
+  const old=document.title;document.title=fileName(p);
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();document.title=old;setTimeout(()=>f.remove(),1000)},300);
+}
+
+function memo(r,ph){
+  const s=Math.max(0,Math.min(10,Number(r.score)||0)),col=s>=7?"var(--teal)":s>=4?"var(--ink)":"var(--claret)";
+  return `<div class="verdict"><div><div class="score" style="color:${col}">${s}<span style="font-size:.4em">/10</span></div></div>
+    <div><h3>${esc(ph.t)}: ${esc(r.verdict)}</h3><p style="margin:.3em 0 0">${esc(r.summary)}</p><div class="meter"><i style="width:${s*10}%;background:${col}"></i></div></div></div>
+  ${r.pushback?.length?`<div class="push"><h3>Where this could go wrong</h3><ul>${r.pushback.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  <div class="grid2">${(r.sections||[]).map(x=>`<div class="sec"><h3>${esc(x.title)}</h3><ul>${(x.items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+  ${r.searches?.length?`<div class="sec"><h3>Check it yourself</h3><p class="small" style="margin:.3em 0">Search phrases real buyers would type. Open them to see today's numbers.</p>
+    ${r.searches.map(q=>`<div style="margin-top:10px"><b>“${esc(q)}”</b><div class="links">${SEARCH.map(([n,f])=>`<a href="${esc(f(q))}" target="_blank" rel="noopener">${n}</a>`).join("")}</div></div>`).join("")}</div>`:""}
+  ${evidence(r.evidence)}
+  ${r.sources?.length?`<div class="sec"><h3>Web sources used</h3><ul>${r.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--teal)">${esc(s.title)}</a></li>`).join("")}</ul></div>`:""}
+  ${r.at?`<p class="small">Researched ${esc(new Date(r.at).toLocaleString())}</p>`:""}`;
+}
+
+function evidence(ev){
+  if(!ev)return"";
+  const rd=ev.reddit||[],ap=ev.apps||[];
+  if(!rd.length&&!ap.length&&!(ev.notes||[]).length)return"";
+  return `<div class="grid2">
+    <div class="sec"><h3>Real Reddit posts (last 12 months)</h3>${rd.length?`<ul>${rd.map(p=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--teal)">${esc(p.title)}</a> <span class="small">${[p.sub,p.comments!=null?p.comments+" comments":"",p.date].filter(Boolean).map(esc).join(" · ")}</span></li>`).join("")}</ul>`:`<p class="small">No posts came back.</p>`}</div>
+    <div class="sec"><h3>Competing apps</h3>${ap.length?`<ul>${ap.map(a=>`<li><a href="${esc(a.url)}" target="_blank" rel="noopener" style="color:var(--teal)">${esc(a.name)}</a> <span class="small">${a.rating??"no"} stars · ${Number(a.reviews).toLocaleString()} ratings · ${esc(a.price)}</span></li>`).join("")}</ul>`:`<p class="small">No apps came back.</p>`}</div>
+  </div>${(ev.notes||[]).length?`<p class="small">${ev.notes.map(esc).join(" ")}</p>`:""}`;
+}
+
+async function api(path,body){
+  const r=await fetch(path,body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:undefined);
+  const j=await r.json().catch(()=>({error:"The local server didn't answer. Is the Demand Check window still open?"}));
+  if(!r.ok)throw new Error(j.error||"Request failed");
+  return j;
+}
+
+
+async function runPhase(k,quiet){
+  const p=cp();if(!p||(busy&&!quiet))return false;
+  busy=true;p.phase=k;if(!quiet)progress="";render();
+  const prior=PHASES.filter(x=>p.results[x.k]&&x.k!==k).map(x=>`${x.t}: ${p.results[x.k].verdict} — ${p.results[x.k].summary}`).join("\n");
+  try{
+    p.results[k]=await api("/api/research",{name:p.name,idea:p.idea,phase:k,prior,docs:docList(p),chat:p.chat.map(m=>({role:m.role,content:m.content}))});save();
+  }catch(e){busy=false;progress="";render();$("#perr").innerHTML=`<p class="err">Research failed: ${esc(e.message)}</p>`;return false}
+  if(!quiet){busy=false;render()}
+  return true;
+}
+
+async function runAll(){
+  const p=cp();if(!p||busy)return;
+  const steps=PHASES.filter(x=>p.results[x.k]);
+  window.scrollTo({top:0,behavior:"smooth"});
+  for(let i=0;i<steps.length;i++){
+    progress=`Updating step ${i+1} of ${steps.length}: ${steps[i].t}…`;
+    if(!await runPhase(steps[i].k,true))return;
+  }
+  busy=false;progress="";render();
+}
+
+async function send(){
+  const p=cp(),t=$("#ask").value.trim();if(!p||!t||busy)return;
+  p.chat.push({role:"user",content:t,at:Date.now()});busy=true;render();
+  const ctx=PHASES.filter(x=>p.results[x.k]).map(x=>`${x.t} (${p.results[x.k].score}/10): ${p.results[x.k].verdict}. ${p.results[x.k].summary}`).join("\n");
+  const live=$("#live");live.hidden=false;live.textContent="Thinking and searching…";
+  try{
+    const r=await api("/api/chat",{name:p.name,idea:p.idea,context:ctx,docs:docList(p),messages:p.chat.map(m=>({role:m.role,content:m.content}))});
+    const src=(r.sources||[]).length?"\n\nSources:\n"+r.sources.map(s=>"• "+s.title+" — "+s.url).join("\n"):"";
+    p.chat.push({role:"assistant",content:r.text+src,at:Date.now()});save();
+  }catch(e){p.chat.pop();busy=false;render();$("#ask").value=t;$("#perr").innerHTML=`<p class="err">Message failed: ${esc(e.message)}</p>`;return}
+  busy=false;render();
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="newBtn"){cur=null;render()}
+  else if(b.dataset.id){cur=b.dataset.id;editing=false;render()}
+  else if(b.dataset.q){const q=QUICK[+b.dataset.q];newProject(q[0],q[1])}
+  else if(b.id==="start"){const i=$("#idea").value.trim();if(!i){$("#idea").focus();return}newProject($("#nm").value.trim(),i)}
+  else if(b.dataset.ph&&!busy){cp().phase=b.dataset.ph;save();render()}
+  else if(b.id==="run")runPhase(cp().phase);
+  else if(b.id==="next")runPhase(nextPh(cp()).k);
+  else if(b.id==="send")send();
+  else if(b.id==="runAll"||b.id==="runAll2")runAll();
+  else if(b.id==="expHtml")downloadReport(cp());
+  else if(b.id==="expPdf")printReport(cp());
+  else if(b.dataset.dsave){const d=cp().docs.find(x=>x.id===b.dataset.dsave),v=$("#f-"+d.id).value.trim();if(v!==d.facts){d.facts=v;cp().docsAt=Date.now();save()}render()}
+  else if(b.dataset.ddel){if(b.dataset.sure){const p=cp();p.docs=p.docs.filter(x=>x.id!==b.dataset.ddel);p.docsAt=Date.now();save();render()}else{b.dataset.sure=1;b.textContent="Click again to remove"}}
+  else if(b.id==="editIdea"){editing=true;render();$("#ideaEdit").focus()}
+  else if(b.id==="cancelIdea"){editing=false;render()}
+  else if(b.id==="saveIdea"){const v=$("#ideaEdit").value.trim();if(v&&v!==cp().idea){cp().idea=v;cp().ideaAt=Date.now();save()}editing=false;render()}
+  else if(b.id==="saveKey"){const k=$("#key").value.trim();api("/api/key",{key:k}).then(()=>location.reload()).catch(e=>renderKey(e.message))}
+  else if(b.id==="del"){if(b.dataset.sure){projects=projects.filter(x=>x.id!==cur);cur=null;save();render()}else{b.dataset.sure=1;b.textContent="Click again to delete"}}
+});
+document.addEventListener("change",e=>{if(e.target.id==="docIn"&&e.target.files.length)uploadDocs([...e.target.files])});
+document.addEventListener("keydown",e=>{if(e.target.id==="ask"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+
+(async()=>{
+  try{
+    const st=await api("/api/status");
+    if(!st.hasKey){$("#saveNote").textContent="";renderKey();return}
+    const d=await api("/api/projects");projects=Array.isArray(d.list)?d.list:[];
+    $("#saveNote").textContent="Saved on this computer.";render();
+  }catch(e){$("#main").innerHTML=`<p class="err">${esc(e.message)}</p>`}
+})();
+}
+</script>
+</body>
+</html>

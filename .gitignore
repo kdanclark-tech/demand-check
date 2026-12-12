@@ -1,0 +1,10 @@
+# Private: never upload these
+.env
+projects.json
+projects.json.tmp
+last-bad-answer.txt
+
+# System files
+.DS_Store
+Thumbs.db
+node_modules/
