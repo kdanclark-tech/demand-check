@@ -46,12 +46,12 @@ Demand Check does its research with Claude, made by Anthropic. An **API key** is
 
 ## 3. Download and start Demand Check
 
-**[⬇ Download Demand Check (zip)](https://github.com/kdanclark-tech/demand-check/releases/latest/download/demand-check.zip)**
+**[⬇ Download Demand Check (zip)](https://github.com/kdanclark-tech/demand-check/archive/refs/heads/main.zip)**
 
 ### Mac
 
 1. Open your Downloads folder and double-click the zip to unzip it.
-2. Move the **demand-check** folder somewhere you'll keep it, like Documents.
+2. Move the **demand-check-main** folder somewhere you'll keep it, like Documents. You can rename it to just **demand-check** if you like.
 3. Double-click **Start Demand Check (Mac).command**.
 4. **The first time only**, your Mac says it couldn't verify the file. This happens with any app that isn't sold through Apple.
    - Click **Done** (not Move to Trash).
@@ -62,7 +62,7 @@ Demand Check does its research with Claude, made by Anthropic. An **API key** is
 ### Windows
 
 1. Right-click the zip and choose **Extract All**.
-2. Move the **demand-check** folder somewhere you'll keep it, like Documents.
+2. Move the **demand-check-main** folder somewhere you'll keep it, like Documents. You can rename it to just **demand-check** if you like.
 3. Double-click **Start Demand Check (Windows).bat**.
 4. **The first time only**, Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 5. A small black window opens, then your browser opens Demand Check.
@@ -71,7 +71,7 @@ Demand Check does its research with Claude, made by Anthropic. An **API key** is
 
 The first time, Demand Check asks for your Claude API key. Paste it in and click **Save key**. You won't be asked again.
 
-Your key is saved in a file called `.env` inside the demand-check folder, on your computer only. It's only ever sent to Anthropic.
+Your key is saved in a file called `.env` inside the Demand Check folder, on your computer only. It's only ever sent to Anthropic.
 
 ---
 
@@ -102,7 +102,7 @@ Double-click the start file. Leave the small black window open while you use Dem
 | What you see | What to do |
 |---|---|
 | "Node isn't installed" | Install it (step 1), then double-click the start file again. |
-| "Your API key was rejected" | Delete the `.env` file in the demand-check folder and start again, then paste a fresh key. On a Mac, press **Cmd + Shift + .** in Finder to see hidden files. |
+| "Your API key was rejected" | Delete the `.env` file in the Demand Check folder and start again, then paste a fresh key. On a Mac, press **Cmd + Shift + .** in Finder to see hidden files. |
 | A message about billing or credits | Add credits on the [Billing page](https://platform.claude.com/settings/billing). |
 | "Web search is not enabled" | Turn it on in your [Console settings](https://platform.claude.com/settings/capabilities). |
 | "Demand Check is already running" | It's open already. Go to http://localhost:4321 in your browser. |

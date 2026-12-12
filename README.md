@@ -22,7 +22,7 @@ You can also:
 
 ## Get started
 
-**[⬇ Download Demand Check (zip)](https://github.com/kdanclark-tech/demand-check/releases/latest/download/demand-check.zip)**
+**[⬇ Download Demand Check (zip)](https://github.com/kdanclark-tech/demand-check/archive/refs/heads/main.zip)**
 
 You'll need two things, and the guide walks you through both:
 
