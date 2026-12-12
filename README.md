@@ -4,7 +4,7 @@
 
 Describe a product idea. Demand Check researches it the way a blunt cofounder would, using Claude with live web search. You get a score, a plain verdict and honest push-back at each of four steps.
 
-![Demand Check showing a sample idea, scored 5 out of 10 on demand, with risks and findings](docs/app.png)
+![Demand Check researching a sample idea, tech help for seniors, scored 6 out of 10 on demand, with risks and findings](docs/app.png)
 <sub>Screenshot with sample results.</sub>
 
 ## What it does
